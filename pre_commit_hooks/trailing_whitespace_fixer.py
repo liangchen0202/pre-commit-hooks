@@ -76,8 +76,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error('--markdown-linebreak-ext requires a non-empty argument')
     all_markdown = '*' in md_args
     # normalize extensions; split at ',', lowercase, and force 1 leading '.'
+    extensions = ','.join(md_args).split(',')
+
     md_exts = [
-        '.' + x.lower().lstrip('.') for x in ','.join(md_args).split(',')
+        '.' + x.lower().lstrip('.') for x in extensions
     ]
 
     # reject probable "eaten" filename as extension: skip leading '.' with [1:]
