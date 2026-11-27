@@ -65,6 +65,18 @@ class Requirement:
             self.value = value
 
 
+def remove_invalid_requirements(
+        requirements: list[Requirement],
+) -> list[Requirement]:
+    return [
+        req for req in requirements
+        if req.value not in [
+            b'pkg-resources==0.0.0\n',
+            b'pkg_resources==0.0.0\n',
+        ]
+    ]
+
+
 def fix_requirements(f: IO[bytes]) -> int:
     requirements: list[Requirement] = []
     before = list(f)
@@ -111,15 +123,8 @@ def fix_requirements(f: IO[bytes]) -> int:
     else:
         rest = []
 
-    # find and remove pkg-resources==0.0.0
-    # which is automatically added by broken pip package under Debian
-    requirements = [
-        req for req in requirements
-        if req.value not in [
-            b'pkg-resources==0.0.0\n',
-            b'pkg_resources==0.0.0\n',
-        ]
-    ]
+    # remove invalid requirements automatically added by broken pip
+    requirements = remove_invalid_requirements(requirements)
 
     # sort the requirements and remove duplicates
     prev = None
