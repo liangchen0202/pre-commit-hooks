@@ -212,3 +212,29 @@ Trims trailing whitespace.
 If you'd like to use these hooks, they're also available as a standalone package.
 
 Simply `pip install pre-commit-hooks`
+
+### Development and Testing
+
+To set up the project for development, create and activate a Python virtual environment, then install the project and its development dependencies:
+
+```bash
+python -m pip install -e .
+python -m pip install -r requirements-dev.txt
+```
+
+Run the complete test suite from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+Alternatively, use tox to run tests with coverage:
+
+```bash
+python -m pip install tox
+python -m tox -e py
+```
+
+On Windows, some tests require Unix utilities provided by Git for Windows. Ensure these utilities are available on `PATH` and that Python uses UTF-8 encoding.
+
+The CSCI 3130 Assignment 2 refactoring changes are available on the `assignment-2` branch.
