@@ -13,6 +13,14 @@ PERMS_LINK = '120000'
 PERMS_NONEXIST = '000000'
 
 
+def is_destroyed_symlink(mode_head: str, mode_index: str) -> bool:
+    return (
+        mode_head == PERMS_LINK and
+        mode_index != PERMS_LINK and
+        mode_index != PERMS_NONEXIST
+    )
+
+
 def find_destroyed_symlinks(files: Sequence[str]) -> list[str]:
     destroyed_links: list[str] = []
     if not files:
@@ -33,11 +41,7 @@ def find_destroyed_symlinks(files: Sequence[str]) -> list[str]:
                 *path_splitted,
             ) = splitted
             path = ' '.join(path_splitted)
-            if (
-                    mode_HEAD == PERMS_LINK and
-                    mode_index != PERMS_LINK and
-                    mode_index != PERMS_NONEXIST
-            ):
+            if is_destroyed_symlink(mode_HEAD, mode_index):
                 if hash_HEAD == hash_index:
                     # if old and new hashes are equal, it's not needed to check
                     # anything more, we've found a destroyed symlink for sure
