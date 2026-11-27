@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from pre_commit_hooks.util import cmd_output
 from pre_commit_hooks.util import zsplit
 
-ORDINARY_CHANGED_ENTRIES_MARKER = '1'
+CHANGED_ENTRY_MARKER = '1'
 PERMS_LINK = '120000'
 PERMS_NONEXIST = '000000'
 
@@ -29,7 +29,7 @@ def find_destroyed_symlinks(files: Sequence[str]) -> list[str]:
         cmd_output('git', 'status', '--porcelain=v2', '-z', '--', *files),
     ):
         splitted = line.split(' ')
-        if splitted and splitted[0] == ORDINARY_CHANGED_ENTRIES_MARKER:
+        if splitted and splitted[0] == CHANGED_ENTRY_MARKER:
             # https://git-scm.com/docs/git-status#_changed_tracked_entries
             (
                 _, _, _,
